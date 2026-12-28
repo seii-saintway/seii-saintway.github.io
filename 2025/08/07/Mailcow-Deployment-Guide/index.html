@@ -177,10 +177,10 @@ graph TB
     Internet <-->|SMTP| ExtMail
     
     %% 数据流标注
-    Client -.->|1\. 用户连接<br/>端口: 993,143,587,465| ConoHA
-    ConoHA -.->|2\. 入站邮件转发<br/>端口: 25| Mailcow
-    Mailcow -.->|3\. 出站邮件中继<br/>relayhost: 10.8.0.34:25| ConoHA
-    ConoHA -.->|4\. 外网发送<br/>端口: 25| ExtMail
+    Client -.->|1. 用户连接<br/>端口: 993,143,587,465| ConoHA
+    ConoHA -.->|2. 入站邮件转发<br/>端口: 25| Mailcow
+    Mailcow -.->|3. 出站邮件中继<br/>relayhost: 10.8.0.34:25| ConoHA
+    ConoHA -.->|4. 外网发送<br/>端口: 25| ExtMail
     
     style Client fill:#e1f5fe
     style ExtMail fill:#e8f5e8
@@ -258,13 +258,6 @@ graph TB
 <li><strong>完全控制</strong>: 保持对邮件数据和配置的完全控制权</li>
 </ul>
 <p>这套解决方案为在受限云环境中部署自托管邮件服务器提供了可行的技术路径。</p>
-<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
-<script>
-  mermaid.initialize({
-    startOnLoad: true,
-    theme: 'default'
-  });
-</script>
 
 	</div>
 
@@ -354,6 +347,13 @@ graph TB
 <script src="/js/gallery.js"></script>
 <script src="/js/bootstrap.min.js"></script>
 <script src="/js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default'
+  });
+</script>
 
 
 

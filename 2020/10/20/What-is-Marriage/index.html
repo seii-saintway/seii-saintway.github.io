@@ -15,7 +15,7 @@
     &#34;8yZ1mIYX3RQ&#34;,
     &#34;I7CcVgw4_KE&#34;,
     &#34;Bi0idKMZRQA&#34;,
-    &#34;XR4u4jQ4bmo&#34;">
+    &#34;2A6S_9bes54&#34;">
   
   
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -163,7 +163,7 @@
     "8yZ1mIYX3RQ",
     "I7CcVgw4_KE",
     "Bi0idKMZRQA",
-    "XR4u4jQ4bmo",
+    "2A6S_9bes54",
     "sHgG9szjNxY",
     "8xg3vE8Ie_E",
     "US54FpncMz4",
@@ -172,6 +172,7 @@
 
   let player;
   let currentIndex = 0;
+  let failedInARow = 0;
 
   function onYouTubeIframeAPIReady() {
     player = new YT.Player('love-stories-player', {
@@ -182,15 +183,30 @@
         rel: 0
       },
       events: {
-        onStateChange: onPlayerStateChange
+        onStateChange: onPlayerStateChange,
+        onError: onPlayerError
       }
     });
   }
 
+  function playNext() {
+    currentIndex = (currentIndex + 1) % playlist.length;
+    player.loadVideoById(playlist[currentIndex]);
+  }
+
   function onPlayerStateChange(event) {
-    if (event.data === YT.PlayerState.ENDED) {
-      currentIndex = (currentIndex + 1) % playlist.length;
-      player.loadVideoById(playlist[currentIndex]);
+    if (event.data === YT.PlayerState.PLAYING) {
+      failedInARow = 0;
+    } else if (event.data === YT.PlayerState.ENDED) {
+      playNext();
+    }
+  }
+
+  // 视频失效时自动跳到下一首；全部失效则停止
+  function onPlayerError() {
+    failedInARow += 1;
+    if (failedInARow < playlist.length) {
+      playNext();
     }
   }
 </script>

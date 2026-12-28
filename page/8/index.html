@@ -2770,7 +2770,7 @@ British female writer. Her works mainly bear the imprint of philosophical and so
 <p>关于，爱、光、圣、义，的注解在哪里？</p>
 <p>我在爱里：从爱里来，往爱里去。<br>我就是爱：在我里面没有惧怕。</p>
 <hr>
-<p><audio src="https://www.hymnal.net/Hymns/Hymnal/mp3/e0013_full.mp3" controls></audio></p>
+<p><audio src="https://web.archive.org/web/20221026080150/https://www.hymnal.net/Hymns/Hymnal/mp3/e0013_full.mp3" controls></audio></p>
 <blockquote>
 <p>爱的显明就是恩典，<br>光的照亮是真理；<br>爱叫我们享你肥甘，<br>光叫我们认识你。<br>ーー《神，你是爱，你也是光》</p>
 </blockquote>
@@ -3750,7 +3750,7 @@ I say casually in the car
 </blockquote>
 <hr>
 <p><img src="/angelica.png" alt="白芷"></p>
-<iframe style="width: 90%; aspect-ratio: 16/9;" src="https://www.youtube.com/embed/XR4u4jQ4bmo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe style="width: 90%; aspect-ratio: 16/9;" src="https://www.youtube.com/embed/2A6S_9bes54" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <p><br /></p>
 
@@ -3825,7 +3825,7 @@ I say casually in the car
     "8yZ1mIYX3RQ",
     "I7CcVgw4_KE",
     "Bi0idKMZRQA",
-    "XR4u4jQ4bmo",
+    "2A6S_9bes54",
     "sHgG9szjNxY",
     "8xg3vE8Ie_E",
     "US54FpncMz4",
@@ -3834,6 +3834,7 @@ I say casually in the car
 
   let player;
   let currentIndex = 0;
+  let failedInARow = 0;
 
   function onYouTubeIframeAPIReady() {
     player = new YT.Player('love-stories-player', {
@@ -3844,15 +3845,30 @@ I say casually in the car
         rel: 0
       },
       events: {
-        onStateChange: onPlayerStateChange
+        onStateChange: onPlayerStateChange,
+        onError: onPlayerError
       }
     });
   }
 
+  function playNext() {
+    currentIndex = (currentIndex + 1) % playlist.length;
+    player.loadVideoById(playlist[currentIndex]);
+  }
+
   function onPlayerStateChange(event) {
-    if (event.data === YT.PlayerState.ENDED) {
-      currentIndex = (currentIndex + 1) % playlist.length;
-      player.loadVideoById(playlist[currentIndex]);
+    if (event.data === YT.PlayerState.PLAYING) {
+      failedInARow = 0;
+    } else if (event.data === YT.PlayerState.ENDED) {
+      playNext();
+    }
+  }
+
+  // 视频失效时自动跳到下一首；全部失效则停止
+  function onPlayerError() {
+    failedInARow += 1;
+    if (failedInARow < playlist.length) {
+      playNext();
     }
   }
 </script>
@@ -4074,45 +4090,45 @@ best regards,<br />
 		<h4 style="margin-top: 18px;">Tag Cloud</h4>
 		<ul class="tag_box inline list-unstyled">
 		
-			<li><a href="/tags/Bible/">Bible<span>2</span></a></li>
-		
-			<li><a href="/tags/Nietzsche/">Nietzsche<span>3</span></a></li>
+			<li><a href="/tags/BioBuilder/">BioBuilder<span>12</span></a></li>
 		
 			<li><a href="/tags/Syt-7/">Syt-7<span>1</span></a></li>
 		
-			<li><a href="/tags/Logotherapy/">Logotherapy<span>3</span></a></li>
-		
-			<li><a href="/tags/启示录/">启示录<span>3</span></a></li>
-		
-			<li><a href="/tags/诗篇/">诗篇<span>2</span></a></li>
-		
-			<li><a href="/tags/Neuro/">Neuro<span>7</span></a></li>
-		
-			<li><a href="/tags/箴言/">箴言<span>2</span></a></li>
-		
-			<li><a href="/tags/Notebooks/">Notebooks<span>13</span></a></li>
-		
 			<li><a href="/tags/Pharisee/">Pharisee<span>2</span></a></li>
 		
-			<li><a href="/tags/Psalms/">Psalms<span>11</span></a></li>
+			<li><a href="/tags/Metaverse/">Metaverse<span>13</span></a></li>
 		
-			<li><a href="/tags/Bot-Development/">Bot Development<span>1</span></a></li>
-		
-			<li><a href="/tags/Typography/">Typography<span>4</span></a></li>
-		
-			<li><a href="/tags/Music/">Music<span>31</span></a></li>
-		
-			<li><a href="/tags/Claude-Code/">Claude Code<span>1</span></a></li>
+			<li><a href="/tags/Nietzsche/">Nietzsche<span>3</span></a></li>
 		
 			<li><a href="/tags/自分を休ませる/">自分を休ませる<span>3</span></a></li>
 		
-			<li><a href="/tags/CoD/">CoD<span>16</span></a></li>
+			<li><a href="/tags/Claude-Code/">Claude Code<span>1</span></a></li>
+		
+			<li><a href="/tags/Psalms/">Psalms<span>11</span></a></li>
+		
+			<li><a href="/tags/Bible/">Bible<span>2</span></a></li>
+		
+			<li><a href="/tags/Logotherapy/">Logotherapy<span>3</span></a></li>
+		
+			<li><a href="/tags/Lyrics/">Lyrics<span>4</span></a></li>
+		
+			<li><a href="/tags/诗篇/">诗篇<span>2</span></a></li>
+		
+			<li><a href="/tags/Music/">Music<span>31</span></a></li>
+		
+			<li><a href="/tags/Typography/">Typography<span>4</span></a></li>
+		
+			<li><a href="/tags/启示录/">启示录<span>3</span></a></li>
 		
 			<li><a href="/tags/Quantum/">Quantum<span>6</span></a></li>
 		
-			<li><a href="/tags/Imaging/">Imaging<span>3</span></a></li>
+			<li><a href="/tags/UltimateFacts/">UltimateFacts<span>4</span></a></li>
 		
-			<li><a href="/tags/BioBuilder/">BioBuilder<span>12</span></a></li>
+			<li><a href="/tags/Bot-Development/">Bot Development<span>1</span></a></li>
+		
+			<li><a href="/tags/箴言/">箴言<span>2</span></a></li>
+		
+			<li><a href="/tags/CoD/">CoD<span>16</span></a></li>
 		
 		
 			<li><a href="/tags">...<span>24</span></a></li>
@@ -4128,7 +4144,7 @@ best regards,<br />
   <ul class="entry list-unstyled">
     
       <li>
-        <a href="/2026/05/30/Quixer-Tutorial/" ><i class="fa fa-file-o"></i>Quixer 量子 Transformer 完全教程</a>
+        <a href="/2026/05/30/Quixer-Tutorial/" ><i class="fa fa-file-o"></i>Quixer 量子注意力头 Transformer 完...</a>
       </li>
     
       <li>

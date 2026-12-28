@@ -5,33 +5,19 @@
 
   <meta charset="utf-8">
   
-  <title>Quixer 量子 Transformer 完全教程 | Andrew&#39;s Blog</title>
+  <title>Quixer 量子注意力头 Transformer 完全教程 | Andrew&#39;s Blog</title>
   <meta name="author" content="Andrew">
   
   <meta name="description" content="逐步深入理解 GPT 架构
 
 
-
-Inside the Transformerトランスフォーマーの内部構造
-
-
-
-
-
-
-
-
-
-
-
-
-
-microgpt &amp;#25945;&amp;#31243;&amp;#182;本文翻译自 https://karpathy.github.io/2026/02/12/microgpt">
+神经网络的学习机制ニューラルネットワークの学習の仕組みHow Neural Networks Learn我将尽量不使用数学术语，用最通俗易懂的中文来解释神经网络的学习机制。
+我们的问题是：想要损失值 $L$ 最小，该怎么调整权重 $w$ ？从权重 $w$ 参与的计算出">
   
   
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
-  <meta property="og:title" content="Quixer 量子 Transformer 完全教程"/>
+  <meta property="og:title" content="Quixer 量子注意力头 Transformer 完全教程"/>
   <meta property="og:site_name" content="Andrew&#39;s Blog"/>
 
   
@@ -146,7 +132,7 @@ microgpt &amp;#25945;&amp;#31243;&amp;#182;本文翻译自 https://karpathy.gith
 
 	
 		<div class="page-header">		
-			<h1> Quixer 量子 Transformer 完全教程</h1>
+			<h1> Quixer 量子注意力头 Transformer 完全教程</h1>
 		</div>		
 	
 
@@ -164,6 +150,27 @@ microgpt &amp;#25945;&amp;#31243;&amp;#182;本文翻译自 https://karpathy.gith
 	<div class="mypage">
 	    <h2 id="逐步深入理解-GPT-架构"><a href="#逐步深入理解-GPT-架构" class="headerlink" title="逐步深入理解 GPT 架构"></a>逐步深入理解 GPT 架构</h2><hr>
 <iframe style="width: 90%; aspect-ratio: 16/9;" src="https://www.youtube.com/embed/VMj-3S1tku0" title="The spelled-out intro to neural networks and backpropagation: building micrograd" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+<div class="tabs" id="how-neural-networks-learn"><ul class="nav-tabs"><li class="tab active"><a href="#how-neural-networks-learn-1">神经网络的学习机制</a></li><li class="tab"><a href="#how-neural-networks-learn-2">ニューラルネットワークの学習の仕組み</a></li><li class="tab"><a href="#how-neural-networks-learn-3">How Neural Networks Learn</a></li></ul><div class="tab-content"><div class="tab-pane active" id="how-neural-networks-learn-1"><p>我将尽量不使用数学术语，用最通俗易懂的中文来解释神经网络的学习机制。</p>
+<p>我们的问题是：想要损失值 $L$ 最小，该怎么调整权重 $w$ ？从权重 $w$ 参与的计算出发经过多步简单计算，我们会依次得到 $M1$ $M2$ $M3$ 等等中间结果一直到最后的结果 $L$ 。我们完全知道调整权重 $w$ 后经过第一步简单计算会对 $M1$ 产生什么影响。因此，我们的问题就变成：想要损失值 $L$ 最小，该怎么调整第一步简单计算的结果 $M1$ ？以此类推，我们完全知道调整每一步的结果后经过后一步简单计算会对后一步的结果产生什么影响。因此，我们的问题一步一步就变成：想要损失值 $L$ 最小，该怎么调整最后一步简单计算之前的结果？最后，我们的问题会变成：想要损失值 $L$ 最小，该怎么调整最后一步简单计算的结果 $L$ ？</p>
+<p>正向传播：从输入数据和当前权重 $w$ 出发，经过神经网络的一系列简单计算，最终得到预测结果，再将预测结果与真实结果进行比较，得到损失值 $L$ 。</p>
+<p>反向传播：从最终损失值 $L$ 出发，逐步分析每一步简单计算的结果发生微小变化时，会对最终损失值产生什么影响，最终弄清楚调整每个权重 $w$ 会对损失值 $L$ 产生什么影响。</p></div><div class="tab-pane" id="how-neural-networks-learn-2"><p>数学用語をできるだけ使わず、できるだけ分かりやすい日本語で、ニューラルネットワークの学習の仕組みを説明させていただきます。</p>
+<p>私たちの問題は、損失値 $L$ を最小にするには、重み $w$ をどのように調整すればよいか、ということです。</p>
+<p>重み $w$ が関与する計算から始めて、いくつかの簡単な計算を順番に行うと、$M1$、$M2$、$M3$ などの結果が次々と得られ、最終的に $L$ にたどり着きます。</p>
+<p>重み $w$ を調整したとき、最初の計算の結果である $M1$ にどのような影響が及ぶかは、完全に分かっています。したがって、私たちの問題は、「損失値 $L$ を最小にするには、最初の計算の結果 $M1$ をどのように調整すればよいか」という問題に置き換えられます。</p>
+<p>同じように、各ステップの計算結果を調整したとき、その次のステップの計算結果にどのような影響が及ぶかも、完全に分かっています。</p>
+<p>このように、一段階ずつ考えていくと、問題は「損失値 $L$ を最小にするには、最後の計算に入力される中間結果をどのように調整すればよいか」という問題になります。</p>
+<p>そして最後には、「損失値 $L$ を最小にするには、最後の計算の結果である $L$ をどのように調整すればよいか」という問題に行き着きます。</p>
+<p>順伝播： 入力データと現在の重み $w$ をもとに、ニューラルネットワーク内で一連の簡単な計算を行い、最終的に予測結果を得ます。その予測結果と正解データを比較することで、損失値 $L$ を求めます。</p>
+<p>逆伝播： 最終的な損失値 $L$ から出発し、各ステップの計算結果が微小に変化したとき、最終的な損失値にどのような影響を与えるかを順番に分析します。最終的には、それぞれの重み $w$ を調整すると、損失値 $L$ にどのような影響が生じるかを明らかにします。</p></div><div class="tab-pane" id="how-neural-networks-learn-3"><p>I will explain how neural networks learn using simple, easy-to-understand language, avoiding mathematical terminology as much as possible.</p>
+<p>The problem we want to solve is: How should we adjust the weights $w$ to make the loss $L$ as small as possible?</p>
+<p>Starting with a calculation involving the weight $w$, we perform a series of simple calculations one after another. This produces intermediate results such as $M1$, $M2$, and $M3$, eventually leading to the final loss $L$.</p>
+<p>When we adjust the weight $w$, we know exactly how this affects the result of the first calculation, $M1$. Therefore, we can transform our original problem into a simpler one: “How should we adjust the first calculation result, $M1$, to make the loss $L$ as small as possible?”</p>
+<p>Similarly, we know exactly how changing the result of each calculation affects the result of the next calculation.</p>
+<p>By following this reasoning step by step, the question gradually changes into: “How should we adjust the intermediate result that is used as the input to the final calculation to make the loss $L$ as small as possible?”</p>
+<p>Finally, we arrive at the question: “How should we adjust the result of the final calculation, $L$, to make the loss as small as possible?”</p>
+<p><strong>Forward Propagation:</strong> Starting with the input data and the current weights $w$, the neural network performs a series of simple calculations to produce a prediction. It then compares the prediction with the correct answer to calculate the loss $L$.</p>
+<p><strong>Backpropagation:</strong> Starting from the final loss $L$, we work backward through each calculation, analyzing how a small change in its result would affect the final loss. Ultimately, this allows us to understand how adjusting each individual weight $w$ affects the loss $L$.</p></div></div></div>
 
 <hr>
 <div class="tabs" id="inside-the-transformer"><ul class="nav-tabs"><li class="tab active"><a href="#inside-the-transformer-1">Inside the Transformer</a></li><li class="tab"><a href="#inside-the-transformer-2">トランスフォーマーの内部構造</a></li></ul><div class="tab-content"><div class="tab-pane active" id="inside-the-transformer-1"><iframe style="width: 90%; aspect-ratio: 16/9;" src="https://www.youtube.com/embed/wjZofJX0v4M" title="Transformers, the tech behind LLMs | Deep Learning Chapter 5" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -2813,7 +2820,7 @@ flowchart TD
   （窗口大小 = <math><mi>n</mi></math>）"]
 
   S1["<b>步骤 1：经典词嵌入</b><br/>
-  <math><mrow><mrow><mi mathvariant="normal">Embedding</mi></mrow><mo stretchy="false">(</mo><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>→</mo><msub><mi>w</mi><mi>i</mi></msub><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><msub><mi>d</mi><mrow><mi>emb</mi></mrow></msub></msup></mrow></math>"]
+  <math><mrow><mrow><mi mathvariant="normal">Embedding</mi></mrow><mo stretchy="false">(</mo><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>→</mo><msub><mi>w</mi><mi>i</mi></msub><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><msub><mi>d</mi><mrow><mi>emb</mi></mrow></msub></msup></mrow></math>"]
 
   S2["<b>步骤 2：角度参数化</b><br/>
   <math><mrow><msub><mi>θ</mi><mi>i</mi></msub><mo>=</mo><msub><mi>W</mi><mi>E</mi></msub><mo>⋅</mo><msub><mi>w</mi><mi>i</mi></msub></mrow></math>
@@ -3387,7 +3394,7 @@ config:
 flowchart TD
 
     INPUT["输入序列：
-    [The, cat, sat, on, mat, &lt;eos&gt;]"]
+    [The, cat, sat, on, mat, #lt;eos#gt;]"]
 
     S1["<b>1. TOKEN EMBEDDING</b><br/>
     <math><msub><mi>w</mi><mi>i</mi></msub><mo>→</mo><mi>Embedding</mi><mo>(</mo><msub><mi>w</mi><mi>i</mi></msub><mo>)</mo><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><msub><mi>d</mi><mi>emb</mi></msub></msup></math>
@@ -7142,14 +7149,6 @@ embedding 维度和 ansatz 层数，即阶段 2 第 6 步『改变超参数观�
 
 
 
-<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
-<script>
-  mermaid.initialize({
-    startOnLoad: true,
-    theme: 'default'
-  });
-</script>
-
 	</div>
 
 	<div>
@@ -7246,6 +7245,13 @@ embedding 维度和 ansatz 层数，即阶段 2 第 6 步『改变超参数观�
 <script src="/js/gallery.js"></script>
 <script src="/js/bootstrap.min.js"></script>
 <script src="/js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default'
+  });
+</script>
 
 
 
